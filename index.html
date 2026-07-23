@@ -316,6 +316,22 @@
         box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
       }
 
+      .old-layer{
+    z-index: 1;
+}
+
+.new-layer{
+    z-index: 2;
+}
+
+.compare-handle{
+    z-index: 4;
+}
+
+.compare-range{
+    z-index: 5;
+}
+
       .compare-layer {
         position: absolute;
         inset: 0;
@@ -1027,13 +1043,13 @@
       const posLabel = document.getElementById("posLabel");
 
       function update(v) {
-        newLayer.style.clipPath = "inset(0 " + (100 - v) + "% 0 0)";
-        handle.style.left = v + "%";
-        yearOld.style.opacity = Math.max(0.3, (100 - v) / 100);
-        yearNew.style.opacity = Math.max(0.3, v / 100);
-        posLabel.textContent = v + "% new design revealed";
-      }
+  newLayer.style.clipPath = "inset(0 " + (100 - v) + "% 0 0)";
+  handle.style.left = v + "%";
+}
 
+range.addEventListener("input", function (e) {
+  update(e.target.value);
+});
       range.addEventListener("input", function (e) {
         update(e.target.value);
       });
